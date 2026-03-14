@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Açaí Gaúchos</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#5a00a0;
+margin:0;
+color:white;
+text-align:center;
+}
+
+header{
+background:#3b0066;
+padding:25px;
+font-size:30px;
+font-weight:bold;
+}
+
+.container{
+padding:20px;
+}
+
+.card{
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.preco{
+font-size:26px;
+color:#5a00a0;
+font-weight:bold;
+}
+
+.botao{
+background:#25d366;
+color:white;
+padding:15px;
+border-radius:10px;
+font-size:16px;
+border:none;
+margin-top:15px;
+}
+
+.adicionais{
+text-align:left;
+margin-top:15px;
+}
+
+label{
+display:block;
+margin:4px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+🍧 AÇAÍ GAÚCHOS
+</header>
+
+<div class="container">
+
+<h2>Copos de Açaí</h2>
+
+<div class="card">
+<h3>Açaí 300ml</h3>
+<p class="preco">R$21,90</p>
+<button class="botao" onclick="pedir('Açaí 300ml')">Pedir</button>
+</div>
+
+<div class="card">
+<h3>Açaí 400ml</h3>
+<p class="preco">R$24,90</p>
+<button class="botao" onclick="pedir('Açaí 400ml')">Pedir</button>
+</div>
+
+<div class="card">
+<h3>Açaí 500ml</h3>
+<p class="preco">R$29,90</p>
+<button class="botao" onclick="pedir('Açaí 500ml')">Pedir</button>
+</div>
+
+<div class="card">
+<h3>Combo 2 Açaí 500ml</h3>
+<p class="preco">R$55,00</p>
+<button class="botao" onclick="pedir('Combo 2 Açaí 500ml')">Pedir</button>
+</div>
+
+<h2>Shakes</h2>
+
+<div class="card">
+<h3>Doce Romance</h3>
+<p>Morango + leite condensado</p>
+<p class="preco">R$22,00</p>
+<button class="botao" onclick="pedir('Shake Doce Romance')">Pedir</button>
+</div>
+
+<div class="card">
+<h3>Tentação de Avelã</h3>
+<p>Morango + creme de avelã</p>
+<p class="preco">R$24,00</p>
+<button class="botao" onclick="pedir('Shake Tentação de Avelã')">Pedir</button>
+</div>
+
+<div class="card">
+<h3>Crocante Supremo</h3>
+<p>Ovomaltine</p>
+<p class="preco">R$22,00</p>
+<button class="botao" onclick="pedir('Shake Crocante Supremo')">Pedir</button>
+</div>
+
+<div class="card">
+<h3>Nuvem Doce</h3>
+<p>Leite condensado</p>
+<p class="preco">R$22,00</p>
+<button class="botao" onclick="pedir('Shake Nuvem Doce')">Pedir</button>
+</div>
+
+<div class="card">
+
+<h3>Adicionais Grátis</h3>
+
+<div class="adicionais">
+
+<label><input type="checkbox" value="Leite em pó"> Leite em pó</label>
+<label><input type="checkbox" value="Leite condensado"> Leite condensado</label>
+<label><input type="checkbox" value="Banana"> Banana</label>
+
+</div>
+
+<h3>Adicionais Pagos</h3>
+
+<div class="adicionais">
+
+<label><input type="checkbox" value="Creme de avelã"> Creme de avelã R$6</label>
+<label><input type="checkbox" value="Bolacha Negresco"> Bolacha Negresco R$3</label>
+<label><input type="checkbox" value="Morango"> Morango R$4</label>
+<label><input type="checkbox" value="Disqueti"> Disqueti R$3,50</label>
+<label><input type="checkbox" value="Granola"> Granola R$3</label>
+<label><input type="checkbox" value="Paçoca"> Paçoca R$3</label>
+<label><input type="checkbox" value="Creme Leitinho"> Creme Leitinho R$6</label>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function pedir(produto){
+
+let adicionais = [];
+let checks = document.querySelectorAll("input[type=checkbox]:checked");
+
+checks.forEach((item)=>{
+adicionais.push(item.value);
+});
+
+let msg = "Olá! Quero pedir: " + produto;
+
+if(adicionais.length > 0){
+msg += "%0AAdicionais: " + adicionais.join(", ");
+}
+
+window.open("https://wa.me/5547997832762?text=" + msg);
+
+}
+
+</script>
+
+</body>
+</html>
